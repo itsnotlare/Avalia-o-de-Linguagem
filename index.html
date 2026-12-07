@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Avaliação da Linguagem</title>
+<meta name="claude:search" content="Checklist interativo de avaliação da linguagem infantil para fonoaudiologia, com pragmática, léxico-semântica, sintaxe, morfologia, gramática e fonologia. Cada item é marcado como estabelecido, parcial, emergente ou ausente, por faixa etária, com cadastro de pacientes, observações e resumo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f6f5e">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1f2328;--mut:#6b7280;--bd:#e2e0d8;--ac:#2f6f5e;--est:#2e8b57;--par:#7aa33a;--eme:#d9962b;--aus:#c0443c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17191c;--card:#202327;--tx:#e8e8e6;--mut:#9aa0a8;--bd:#33373d;--ac:#6fc2aa;--est:#4cc38a;--par:#a6cf5c;--eme:#e8b04e;--aus:#ef7b72;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);padding:10px 14px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1{font-size:18px;margin:0 0 6px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+nav a{white-space:nowrap;font-size:12px;padding:4px 10px;border:1px solid var(--bd);border-radius:99px;color:var(--tx);text-decoration:none;background:var(--card)}
+main{max-width:860px;margin:0 auto;padding:14px}
+section{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin-bottom:16px;overflow:hidden}
+.sh{padding:12px 14px;border-bottom:1px solid var(--bd)}
+.sh h2{font-size:16px;margin:0;color:var(--ac)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chips span{font-size:11px;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:1px 7px;color:var(--mut)}
+.bar{height:5px;background:var(--bd);border-radius:3px;margin-top:8px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.row{padding:9px 14px;border-bottom:1px solid var(--bd);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.row.sub{padding-left:30px}
+.row .t{flex:1 1 280px}.row .t small{display:block;color:var(--mut)}
+.opts{display:flex;gap:4px;flex-wrap:wrap}
+.opts button{font:inherit;font-size:12px;padding:4px 10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:99px;cursor:pointer}
+.opts button.on{color:#fff;border-color:transparent}
+.opts button.on[data-v="est"]{background:var(--est)}.opts button.on[data-v="par"]{background:var(--par)}
+.opts button.on[data-v="eme"]{background:var(--eme)}.opts button.on[data-v="aus"]{background:var(--aus)}
+.cell{font:inherit;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:58px;padding:3px 6px;border:1px solid var(--bd);background:var(--bg);color:var(--mut);border-radius:8px;cursor:pointer}.cell small{font-size:10px;white-space:nowrap}.cell .ic{font-size:18px;line-height:1.1}.cell[data-v="est"]{color:var(--est);border-color:var(--est)}.cell[data-v="par"]{color:var(--par);border-color:var(--par)}.cell[data-v="eme"]{color:var(--eme);border-color:var(--eme)}.cell[data-v="aus"]{color:var(--aus);border-color:var(--aus)}.cell[data-v]:not([data-v=""]){background:var(--card);font-weight:600}
+.leg{display:flex;flex-wrap:wrap;gap:8px 16px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:13px}.leg div{flex:1 1 180px}.leg b{display:block}.leg .ic{font-size:17px;margin-right:4px;vertical-align:-1px}.leg .d{color:var(--mut);font-size:12px}
+.note{padding:10px 14px}
+textarea{width:100%;min-height:60px;font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;resize:vertical}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tools button{font:inherit;padding:7px 14px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+.tools button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+#sum{display:none;margin-bottom:16px}
+.pinfo{font-weight:600;margin-bottom:10px}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding:12px 14px}.fm label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:3px}.fm input{font:inherit;padding:7px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx)}
+.cell.exp,.cell.exp[data-v]:not([data-v=""]){background:#bdbdbd}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .cell.exp,:root:not([data-theme="light"]) .cell.exp[data-v]:not([data-v=""]){background:#4b5058}}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#sum textarea{min-height:220px;font-family:ui-monospace,monospace;font-size:12px}
+input.nm{font:inherit;padding:7px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);flex:1 1 200px}
+@media print{header,.tools,nav{display:none}body::before{display:none}section{break-inside:avoid;border-color:#999}.cell{color:#000!important;border-color:#999!important}.cell.exp{background:#ccc!important}}
+</style>
+</head>
+<body>
+<header><h1 id="ttl">Avaliação da Linguagem</h1><nav id="nav"></nav></header>
+<main>
+<div id="home"></div>
+<div id="ev" style="display:none">
+<div class="pinfo" id="pinfo"></div>
+<div class="tools">
+<button id="bh">← Pacientes</button>
+<button class="p" id="bs">Gerar resumo</button>
+<button id="bp">Imprimir / PDF</button>
+<button id="bc">Limpar tudo</button>
+</div>
+<div id="sum"><section><div class="sh"><h2>Resumo (selecione e copie)</h2></div><div class="note"><textarea id="st" readonly></textarea></div></section></div>
+<div class="leg" id="leg"></div>
+<div id="app"></div>
+</div>
+</main>
+<script>
+var A4=["Até 24m","24-36m","36-48m","48-60m"];
+var D=[
+{id:"gram",t:"Gramática – Estágios 4, 5 e 6",items:[
+["Estágio 4 – Gramática básica","Frases originais: palavras combinadas gramaticalmente em frases simples. Ex.: Eu vi a bola. Apoiar e modelar frases curtas que expressem relações semânticas (substantivo + verbo + localização)."],
+["Estágio 5 – Gramática intermediária","Frases originais com gramática mais complexa. Ex.: Eu vi a bola que caiu. Apoiar e modelar frases intermediárias com novos alvos gramaticais em conversas e narrativas significativas."],
+["Estágio 6 – Gramática completa","Frases originais usando gramática completa. Ex.: Eu vi a bola que caiu em cima do carro. Introduzir gramática mais complexa em conversas significativas."]]},
+{id:"prag",sh:[[11,[0]],[16,[1,2]],[8,[3]]],t:"Pragmática",ages:A4,items:["Atenção compartilhada","Rastreio visual do ambiente","Mostra interesse em pessoas? Somente em objetos?","Responde às suas aberturas? Círculos de comunicação?","Persegue interesses através de comunicação?","Responde às suas propostas com interesse? Se envolve nas brincadeiras?","Procura aprovação?","Meios de comunicação – gestos, vocalizações, balbucios, sílabas, palavras, combinações de palavras","Demonstra emoções (expressividade)","Contato visual (inexistente, raro, presente sem sustentação, presente com sustentação)","Imitação imediata, assimilativa, diferida","Aumento da troca de turnos","Inicia turnos","Envolvimento nos intercâmbios conversacionais","Turnos inteligíveis","Turnos simples","Turnos expansivos","Turnos coerentes","Mantém tópicos conversacionais","Introduz novos temas","Função informativa consolidada","Ampliando função narrativa e relatos","Compreende papel de emissor e ouvinte","Reciprocidade","Responsividade","Funções comunicativas mais complexas","Compreensão de dêixis de lugar e pessoa na conversa","Consolidação de todas as habilidades conversacionais","Sofisticação na elaboração das funções comunicativas","Habilidades comunicativas para persuadir, inferir, argumentar","Entonação e prosódia","Assume a perspectiva dos demais em intercâmbios conversacionais","Habilidades conversacionais sofisticadas: tomar turno, iniciar/mudar assunto de forma coerente e contingente","Identifica melhor as características e necessidades do ambiente e do ouvinte","Teoria da Mente"]},
+{id:"lexe",sh:[[13,[0]],[9,[1,2]]],t:"Léxico-semântica – Expressão",ages:A4,items:["Presença de palavras de classe aberta","- Substantivos: auau, miau → bola, carro","- Adjetivos: cores, grande, pequeno → novo","- Verbos: dá, qué, cai → joga, corre","- Advérbios: aqui, lá","- Numerais: um","Presença de artigos: o, a","Presença de pronomes (meu, esse)","Nomeação espontânea (objetos, ações, animais, pessoas etc.)","Palavras de saudações","Quantidade de palavras","Qualidade das palavras (coerência e contexto, combinação e relação entre as palavras)","Presença de jargão","Verbos","Adjetivos","Nomeações dirigidas e solicitadas","A partir de 30 meses: cresce o número de palavras de classe fechada (artigos, preposições, conjunções, pronomes, interjeições)","Conceitos dêiticos (lugar, pessoa, tempo)","Conexão e associação de palavras","Sinonímia","Processos substitutivos","Presença de erros lexicais"]},
+{id:"lexc",sh:[[6,[0]],[10,[1,2]],[13,[3]],[8,[4]]],t:"Léxico-semântica – Compreensão",ages:A4.concat(["+ de 60m"]),items:["Indica e identifica objetos e figuras familiares (pessoas, objetos, fotos, brinquedos, pranchas)","Responde a ordens simples e significado léxico de ações (correr, pular, cair etc.)","Ordens com até duas ações","Como manipula objetos e os relaciona","Faz classificações semânticas simples (é de comer, é bichinho)","Reconhecimento de noções de dêixis (lugar, pessoa, tempo)","Compreensão de nomes lexicais de diversas categorias semânticas","Identificação de partes do corpo","Compreensão de ações em figuras e situações lúdicas","Ordens complexas com duas ações ou mais","Atribuições, qualidades, comparações de objetos, animais, pessoas (adjetivos)","Seguir direções (relacional-abstrato, preposições e advérbios)","Classificação semântica","Atribuição de funções a objetos","Compreensão de termos formais (pronomes, advérbios, preposições)","Leitura de mundo","Complexidade de categorias semânticas","Advérbios de tempo","Conceitos de adjetivos em relação a objetos e características físicas","Comparações","Opostos","Pronomes","Conceitos de tempo (ontem, hoje e amanhã, antes e depois)","Metáforas","Analogias","Fluência semântica e lexical","Ordens complexas com três ações ou mais","Avaliar significado léxico e relacional-abstrato","Processos substitutivos","Quantidade e qualidade de todo inventário lexical em classes abertas e fechadas","Funcionalidade do léxico no discurso","Rede semântica estabelecida","Analogias mais complexas","Linguagem figurada","Esquema temporal e espacial (sabe se situar no tempo e espaço)","Sinonímia e antonímia","Homônimos e parônimos"]},
+{id:"sint",sh:[[7,[0]],[5,[1]],[8,[2]],[5,[3]]],t:"Sintaxe",ages:A4,items:["Combina palavras em enunciados de dois elementos","Pausa entre palavras para coerência prosódica (papai//aqui)","Primeiras flexões","Uso do advérbio “não” em frases","Compreensão de interrogativas simples","Uso de interrogativa simples","Prosódia e entonação","Frases telegráficas (nome/verbo/nome), sequência de 3 elementos (sujeito e predicado)","Estruturas frasais mais complexas, sequência de 4 elementos","Primeiras frases coordenadas","Interrogativas e exclamativas","Advérbios de lugar presentes em orações simples","Consolidação de frases coordenadas","Emissões complexas com mais de uma oração, com conjunções “e”, “aí”","Surgem subordinadas, principalmente com “mas” e “porque”","Inicia uso rudimentar do “que”","Marcadores interrogativos mais complexos","Orações negativas com partícula na estrutura da frase","Frases no passado composto e perífrases futuras","Sistema pronominal","Estruturas gramaticais mais complexas com emprego do sistema pronominal","Eliminação progressiva de erros sintáticos","Frases subordinadas estabelecidas","Estruturas passivas, condicionais, circunstanciais, de tempo etc.","Sentenças interrogativas, negativas, exclamativas mais complexas (compreensão e expressão)"]},
+{id:"morf",sh:[[4,[1]],[6,[2]],[5,[3]]],t:"Morfologia",ages:A4,items:["Aumentam o uso de flexões, principalmente gênero e número","Começam flexões verbais (formas rudimentares de verbos auxiliares)","Pronomes de primeira, segunda e terceira pessoa","Uso de artigos definidos com poucos erros de flexão","Flexões de número e gênero","Uso correto de verbos auxiliares (ser e ter)","Flexões verbais buscando passado, presente e futuro","Uso de gerúndio","Pronomes","Inicia uso maior de preposições (tempo, espaço)","Eliminação de erros morfológicos","Principais flexões verbais consolidadas (tempo, pessoa, modo, número)","Flexão de número e gênero consolidada","Domínio das preposições","Domínio das conjunções"]},
+{id:"gcomp",sh:[[8,[1,2]]],t:"Gramática – Compreensão",ages:A4,items:["Elementos interrogativos: Quem, O que, Onde","Sentenças negativas","Compreensão de gênero","Compreensão de número","Compreensão de pessoa","Compreensão de morfologia de tempo verbal (interpretabilidade do morfema)","Pronomes (pessoais, demonstrativos, possessivos)","Preposições"]},
+{id:"fon",sh:[[1,[0]],[1,[1]],[1,[2]],[1,[3]],[1,[4]],[1,[5]],[1,[6]],[1,[7]]],t:"Fonologia",ages:["Até 1a9m","Até 2a2m","Até 3a","Até 3a4m","Até 3a6m","Até 4a4m","Até 4a8m","5a"],items:["Vogais","p, b, t, d, k, g, m, n, nh","s, z, f, v","L, s em coda, R-forte","x/ch, j","lh","r-fraco","r em coda e encontro consonantal"]}
+];
+var OP=[["est","●","Estabelecido","Habilidade consolidada, presente de forma consistente"],["par","◑","Parcial","Presente em parte dos contextos ou com apoio"],["eme","◔","Emergente","Começando a aparecer, ainda inconsistente"],["aus","○","Ausente","Não observada"]];
+var DB={pts:[]},S={v:{},n:{}};
+function load(){try{var r=localStorage.getItem("avl2");if(r)DB=JSON.parse(r)}catch(e){}}
+function save(){try{localStorage.setItem("avl2",JSON.stringify(DB))}catch(e){}}
+var IC={est:"●",par:"◑",eme:"◔",aus:"○"};
+function xp(s,i){var c=0,r=[];(s.sh||[]).forEach(function(g){if(i>=c&&i<c+g[0])r=g[1];c+=g[0]});return r}
+function cells(s,i){return (s.ages||[""]).map(function(a,j){var k=s.id+i+(s.ages?"_"+j:"");return'<button class="cell'+(xp(s,i).indexOf(j)>=0?' exp':'')+'" data-k="'+k+'" title="'+(a||"")+'"><small>'+a+'</small><span class="ic">·</span></button>'}).join("")}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function render(){
+var h="",nv="";
+D.forEach(function(s){
+nv+='<a href="#'+s.id+'">'+s.t.split(" – ")[0]+(s.id=="lexe"?" (exp.)":s.id=="lexc"?" (comp.)":"")+'</a>';
+h+='<section id="'+s.id+'"><div class="sh"><h2>'+s.t+'</h2>';
+if(s.ages)h+='<div class="chips">'+s.ages.map(function(a){return'<span>'+a+'</span>'}).join("")+'</div>';
+h+='<div class="bar" id="b-'+s.id+'"></div><small id="c-'+s.id+'" style="color:var(--mut)"></small></div>';
+s.items.forEach(function(it,i){
+var k=s.id+i,sub=false,t=it,d="";
+if(Array.isArray(it)){t=it[0];d=it[1]}
+else if(it.charAt(0)=="-"){sub=true;t=it.slice(2)}
+h+='<div class="row'+(sub?' sub':'')+'"><div class="t">'+esc(t)+(d?'<small>'+esc(d)+'</small>':'')+'</div><div class="opts">'+cells(s,i)+'</div></div>';
+});
+h+='<div class="note"><textarea data-n="'+s.id+'" placeholder="Observações – '+s.t+'"></textarea></div></section>';
+});
+document.getElementById("nav").innerHTML=nv;
+document.getElementById("app").innerHTML=h;
+document.getElementById("pinfo").textContent=S.nome+" · D/N "+fd(S.dn)+" · Idade "+(S.idade||"—")+" · Avaliação "+fd(S.dav);
+document.getElementById("leg").innerHTML=OP.map(function(o){return'<div><b><span class="ic" style="color:var(--'+o[0]+')">'+o[1]+'</span>'+o[2]+'</b><span class="d">'+o[3]+'</span></div>'}).join("")+'<div style="flex-basis:100%"><span class="d">Cinza = faixa em que a habilidade deve estar desenvolvida (como no protocolo). Cada item tem uma caixa por faixa etária: clique para alternar · (não avaliado) → ● → ◑ → ◔ → ○ → · . No resumo, “–” = não avaliado.</span></div>';
+document.querySelectorAll("textarea[data-n]").forEach(function(t){t.value=S.n[t.dataset.n]||""});
+refresh();
+}
+function refresh(){
+document.querySelectorAll(".cell").forEach(function(b){var v=S.v[b.dataset.k]||"";b.dataset.v=v;b.querySelector(".ic").textContent=v?IC[v]:"·"});
+D.forEach(function(s){
+var c={est:0,par:0,eme:0,aus:0},tot=0;
+s.items.forEach(function(it,i){
+if(typeof it=="string"&&it.charAt(0)=="-"&&false)return;
+(s.ages||[""]).forEach(function(a,j){tot++;var v=S.v[s.id+i+(s.ages?"_"+j:"")];if(v)c[v]++});
+});
+var done=c.est+c.par+c.eme+c.aus;
+document.getElementById("b-"+s.id).innerHTML=
+["est","par","eme","aus"].map(function(k){return'<i style="width:'+(c[k]/tot*100)+'%;background:var(--'+k+')"></i>'}).join("");
+document.getElementById("c-"+s.id).textContent=done+"/"+tot+" avaliados · ● "+c.est+" · ◑ "+c.par+" · ◔ "+c.eme+" · ○ "+c.aus;
+});
+}
+document.addEventListener("click",function(e){
+var b=e.target.closest(".cell");
+if(!b)return;
+var k=b.dataset.k,O=["est","par","eme","aus"],n=O.indexOf(S.v[k])+1;
+if(n>=4)delete S.v[k];else S.v[k]=O[n];
+save();refresh();
+});
+document.addEventListener("input",function(e){
+if(e.target.dataset&&e.target.dataset.n){S.n[e.target.dataset.n]=e.target.value;save()}
+
+});
+document.getElementById("bs").onclick=function(){
+var L=["AVALIAÇÃO DA LINGUAGEM","Paciente: "+S.nome+" | D/N: "+fd(S.dn)+" | Idade: "+(S.idade||"—")+" | Avaliação: "+fd(S.dav),"* = faixa esperada no protocolo; – = não avaliado",""];
+var nm={est:"Estabelecido",par:"Parcial",eme:"Emergente",aus:"Ausente"};
+D.forEach(function(s){
+L.push("== "+s.t+" ==");
+s.items.forEach(function(it,i){
+var t=Array.isArray(it)?it[0]:it.replace(/^- /,"  - ");
+L.push(t+": "+(s.ages||[""]).map(function(a,j){var v=S.v[s.id+i+(s.ages?"_"+j:"")];return(a?a+(xp(s,i).indexOf(j)>=0?"*":"")+"=":"")+(v?nm[v]:"–")}).join(" | "));
+});
+if(S.n[s.id])L.push("Obs.: "+S.n[s.id]);
+L.push("");
+});
+var el=document.getElementById("sum");el.style.display="block";
+document.getElementById("st").value=L.join("\n");
+el.scrollIntoView({behavior:"smooth"});
+};
+document.getElementById("bp").onclick=function(){alert&&0;document.getElementById("sum").style.display="none";};
+document.getElementById("bp").textContent="Ocultar resumo";
+document.getElementById("bc").onclick=function(){
+var b=document.getElementById("bc");
+if(b.dataset.s!="1"){b.dataset.s="1";b.textContent="Confirmar: apagar tudo?";setTimeout(function(){b.dataset.s="";b.textContent="Limpar tudo"},3500);return}
+S.v={};S.n={};save();b.dataset.s="";b.textContent="Limpar tudo";document.getElementById("sum").style.display="none";render();
+};
+function g(i){return document.getElementById(i)}
+function fd(s){return s?s.split("-").reverse().join("/"):"—"}
+function ag(d,a){var x=d.split("-"),y=a.split("-"),m=(y[0]-x[0])*12+(y[1]-x[1])-(+y[2]<+x[2]?1:0);return m<0?"":Math.floor(m/12)+"a "+m%12+"m"}
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function openPt(id){S=DB.pts.filter(function(p){return p.id==id})[0];g("home").style.display="none";g("ev").style.display="block";g("ttl").textContent="Avaliação da Linguagem";g("sum").style.display="none";render();window.scrollTo(0,0)}
+function showHome(){
+g("ev").style.display="none";g("ttl").textContent="Pacientes";g("nav").innerHTML="";
+var h=g("home");h.style.display="block";
+var l=DB.pts.slice().reverse().map(function(p){return'<div class="row"><div class="t"><b>'+esc(p.nome)+'</b><small>D/N '+fd(p.dn)+' · Idade '+esc(p.idade||"—")+' · Avaliação '+fd(p.dav)+'</small></div><div class="opts"><button data-o="'+p.id+'">Abrir</button><button data-d="'+p.id+'">Excluir</button></div></div>'}).join("")||'<div class="note">Nenhum paciente cadastrado ainda.</div>';
+h.innerHTML='<section><div class="sh"><h2>Novo paciente</h2></div><div class="fm"><label>Nome<input id="pn"></label><label>D/N<input type="date" id="pd"></label><label>Idade<input id="pi" placeholder="ex.: 3a 4m"></label><label>Data da avaliação<input type="date" id="pa" value="'+today()+'"></label></div><div class="note tools" style="margin:0"><button class="p" id="fs">Cadastrar e iniciar avaliação</button></div></section><section><div class="sh"><h2>Pacientes cadastrados</h2></div>'+l+'</section><section><div class="sh"><h2>Backup</h2><small style="color:var(--mut)">Os dados ficam salvos neste navegador. Para levar a outro aparelho: gere o backup, copie o texto e cole lá em “Importar backup”.</small></div><div class="note"><textarea id="bt"></textarea><div class="tools" style="margin:8px 0 0"><button id="bg">Gerar backup</button><button id="bi">Importar backup</button></div></div></section>';
+h.onchange=function(){if(g("pd").value&&g("pa").value)g("pi").value=ag(g("pd").value,g("pa").value)};
+h.onclick=function(e){var b=e.target.closest("button");if(!b)return;
+if(b.id=="fs"){var n=g("pn").value.trim();if(!n){g("pn").focus();return}var p={id:Date.now().toString(36),nome:n,dn:g("pd").value,idade:g("pi").value,dav:g("pa").value,v:{},n:{}};DB.pts.push(p);save();openPt(p.id)}
+else if(b.dataset.o)openPt(b.dataset.o);
+else if(b.dataset.d){if(b.dataset.s!="1"){b.dataset.s="1";b.textContent="Confirmar?";return}DB.pts=DB.pts.filter(function(p){return p.id!=b.dataset.d});save();showHome()}
+else if(b.id=="bg"){g("bt").value=JSON.stringify(DB)}
+else if(b.id=="bi"){try{var x=JSON.parse(g("bt").value);x.pts.forEach(function(p){if(!DB.pts.some(function(q){return q.id==p.id}))DB.pts.push(p)});save();showHome()}catch(err){g("bt").value="Backup inválido"}}
+};
+}
+g("bh").onclick=showHome;
+load();showHome();
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</body>
+</html>

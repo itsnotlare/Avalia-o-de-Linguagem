@@ -1,0 +1,4 @@
+Avaliação da Linguagem - arquivos do aplicativo (PWA)
+Envie TODOS estes arquivos juntos para a hospedagem (GitHub Pages, Netlify etc.):
+index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png
+Para atualizar a página no futuro: troque o index.html e mude 'avaliacao-v1' para 'avaliacao-v2' no sw.js.
